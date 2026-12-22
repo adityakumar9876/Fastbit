@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomFastBit Compiler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="fastbit">
+        <!-- Background glow -->
+        <div class="bg-glow"></div>
+
+        <!-- Activity Bar -->
+        <nav class="activity-bar" id="activityBar">
+            <div class="activity-brand">
+                <div class="brand-mark">⚡</div>
+                <div class="brand-name">fastbit</div>
+            </div>
+            <div class="activity-items">
+                <button class="activity-item active" data-view="explorer" title="Explorer">📂</button>
+                <button class="activity-item" data-view="search" title="Search">🔎</button>
+                <button class="activity-item" data-view="scm" title="Source Control">🌿</button>
+                <button class="activity-item" data-view="run" title="Run and Debug">🐞</button>
+                <button class="activity-item" data-view="ext" title="Extensions">🧩</button>
+            </div>
+            <div class="activity-spacer"></div>
+            <button class="activity-item" id="btnTheme" title="Toggle Theme">🌓</button>
+            <button class="activity-item" id="btnSettings" title="Settings">⚙</button>
+        </nav>
+
+        <!-- Side Bar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">EXPLORER</div>
+                <div class="sidebar-actions">
+                    <button class="sidebar-btn" title="New File">📄</button>
+                    <button class="sidebar-btn" title="New Folder">📁</button>
+                    <button class="sidebar-btn" title="Refresh">🔄</button>
+                </div>
+            </div>
+            <div class="file-tree">
+                <div class="folder open">
+                    <div class="folder-header" data-folder="fastbit">▾ fastbit</div>
+                    <div class="folder-items">
+                        <div class="file-item active" data-file="main.fastbit">main.fastbit</div>
+                        <div class="file-item" data-file="index.html">index.html</div>
+                        <div class="file-item" data-file="style.css">style.css</div>
+                        <div class="file-item" data-file="script.js">script.js</div>
+                        <div class="file-item" data-file="Compiler.java">Compiler.java</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workbench -->
+        <main class="workbench">
+            <!-- Tab Bar -->
+            <div class="tab-bar" id="tabBar">
+                <div class="tab active" data-file="main.fastbit">
+                    <span class="tab-icon">⚡</span>
+                    <span class="tab-title">main.fastbit</span>
+                    <span class="tab-close" title="Close">×</span>
+                </div>
+                <div class="tab" data-file="index.html">
+                    <span class="tab-icon">🌐</span>
+                    <span class="tab-title">index.html</span>
+                    <span class="tab-close" title="Close">×</span>
+                </div>
+                <div class="tab" data-file="style.css">
+                    <span class="tab-icon">🎨</span>
+                    <span class="tab-title">style.css</span>
+                    <span class="tab-close" title="Close">×</span>
+                </div>
+                <div class="tab" data-file="script.js">
+                    <span class="tab-icon">📜</span>
+                    <span class="tab-title">script.js</span>
+                    <span class="tab-close" title="Close">×</span>
+                </div>
+            </div>
+
+            <!-- Editor Area -->
+            <div class="editor-area" id="editorArea">
+                <div class="editor-wrap">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" class="code-editor" spellcheck="false"
+                        placeholder="// FastBit source code
+// Build your language here
+
+fn main() {
+    print("Hello from customfastbit compiler")
+}"></textarea>
+                </div>
+                <div class="editor-placeholder" id="editorPlaceholder">
+                    <div class="placeholder-mark">⚡</div>
+                    <div class="placeholder-title">Open a file to begin</div>
+                    <div class="placeholder-sub">Select a file from the Explorer or create a new one.</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Panel -->
+        <section class="panel" id="panel">
+            <div class="panel-bar">
+                <div class="panel-tab active" data-panel="output">OUTPUT</div>
+                <div class="panel-tab" data-panel="terminal">TERMINAL</div>
+                <div class="panel-tab" data-panel="problems">PROBLEMS</div>
+                <div class="panel-tab" data-panel="debug">DEBUG CONSOLE</div>
+                <div class="panel-spacer"></div>
+                <button class="panel-btn" id="btnRun" title="Run (F5)">▶ Run</button>
+                <button class="panel-btn" id="btnStop" title="Stop">⏹ Stop</button>
+                <button class="panel-btn" id="btnClearPanel" title="Clear">🗑</button>
+                <button class="panel-btn" id="btnCopyPanel" title="Copy Output">📋</button>
+                <button class="panel-btn" id="btnDownloadPanel" title="Download Output">⬇</button>
+            </div>
+            <div class="panel-content">
+                <div class="panel-section active" id="section-output">
+                    <div class="section-header">
+                        <span class="section-icon">💻</span>
+                        <span class="section-title">fastbit output</span>
+                    </div>
+                    <pre id="output"></pre>
+                </div>
+                <div class="panel-section" id="section-terminal">
+                    <div class="section-header">
+                        <span class="section-icon"></span>
+                        <span class="section-title">terminal</span>
+                    </div>
+                    <div class="terminal">customfastbit&gt; ready</div>
+                </div>
+                <div class="panel-section" id="section-problems">
+                    <div class="section-header">
+                        <span class="section-icon">⚠</span>
+                        <span class="section-title">problems</span>
+                    </div>
+                    <div class="empty-state">No problems detected</div>
+                </div>
+                <div class="panel-section" id="section-debug">
+                    <div class="section-header">
+                        <span class="section-icon">🐞</span>
+                        <span class="section-title">debug console</span>
+                    </div>
+                    <div class="empty-state">Press F5 to start debugging</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Bar -->
+        <footer class="status-bar" id="statusBar">
+            <div class="status-item" id="statusText">Ready</div>
+            <div class="status-divider"></div>
+            <div class="status-item">UTF-8</div>
+            <div class="status-divider"></div>
+            <div class="status-item" id="langLabel">fastbit</div>
+            <div class="status-divider"></div>
+            <div class="status-item" id="timeText"></div>
+            <div class="status-divider"></div>
+            <div class="status-item" id="memText">0 KB</div>
+            <div class="status-divider"></div>
+            <div class="status-item">⭮ 4</div>
+            <div class="status-divider"></div>
+            <div class="status-item" id="btnThemeBar" title="Toggle Theme">🌓</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
